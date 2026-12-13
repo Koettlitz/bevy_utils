@@ -12,7 +12,7 @@ categories = ["game-development"]
 [features]
 default = ["macros", "math", "app"]
 macros = ["dep:bevy_elf_macros"]
-app = ["dep:bevy_app", "bevy_elf_core/app"]
+app = ["dep:bevy_app"]
 math = ["dep:bevy_math", "bevy_elf_core/math"]
 image = ["dep:bevy_image", "bevy_elf_core/image"]
 
@@ -22,7 +22,7 @@ required-features = ["image"]
 
 [dependencies]
 bevy_elf_macros = { optional = true, path = "../bevy_elf_macros", version = "=0.2.0" }
-bevy_elf_core = { path = "../bevy_elf_core", version = "=0.1.0" }
+bevy_elf_core = { path = "../bevy_elf_core", version = "=0.1.0", default-features = false }
 bevy_asset = { workspace = true } 
 bevy_app = { workspace = true, optional = true }
 bevy_reflect = { workspace = true }
@@ -34,3 +34,4 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 bevy = { workspace = true }
+bevy_image = { workspace = true }

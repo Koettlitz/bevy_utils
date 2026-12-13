@@ -55,6 +55,8 @@ pub fn from_def_impl(input: DeriveInput) -> Result<TokenStream, syn::Error> {
             let generated_def = generate_def_for(&input, &def_type, &def_attrs)?;
             let def_transform =
                 generate_def_transform(&input, &def_type, &def_var_ident, &load_context_var_ident)?;
+            let (_, ty_generics, _) = input.generics.split_for_impl();
+            let def_type = syn::parse2(quote!(#def_type #ty_generics))?;
             (Some(generated_def), def_type, def_transform)
         }
     };
@@ -73,7 +75,7 @@ pub fn from_def_impl(input: DeriveInput) -> Result<TokenStream, syn::Error> {
     Ok(quote! {
         #generated_def
 
-        impl #impl_generics #from_def_trait #ty_generics for #input_ident #where_clause {
+        impl #impl_generics #from_def_trait for #input_ident #ty_generics #where_clause {
             type Def = #def_type;
 
             fn from_def(

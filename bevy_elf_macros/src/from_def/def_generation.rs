@@ -15,8 +15,14 @@ pub fn generate_def_for(
     attrs: &[Attribute],
 ) -> Result<TokenStream, syn::Error> {
     let serde = CratePath::try_from("serde")?;
-    let attrs = if attrs.is_empty() {
+    let attrs = if attrs.is_empty() && derive_input.generics.params.is_empty() {
         quote!(#[derive(#serde::Serialize, #serde::Deserialize)])
+    } else if attrs.is_empty() {
+        // serde would otherwise require every type parameter to be (de)serializable.
+        quote! {
+            #[derive(#serde::Serialize, #serde::Deserialize)]
+            #[serde(bound = "")]
+        }
     } else {
         quote!(#(#attrs)*)
     };

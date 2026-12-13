@@ -328,39 +328,42 @@ pub use bevy_elf_core::*;
 /// ```
 extern crate self as bevy_elf;
 
+#[cfg(feature = "app")]
+pub use app_ext::AppExt;
 #[cfg(feature = "macros")]
 pub use bevy_elf_macros::FromDef;
 
-use bevy_app::prelude::*;
-
-use bevy_asset::prelude::*;
-
-/// Extension trait for [`App`] to register a ron asset with a [`FromDef`] implementation
-/// and a corresponding [`RonAssetLoader`] by calling `app.init_ron_asset::<MyRonAsset>()`.
 #[cfg(feature = "app")]
-pub trait AppExt {
-    fn init_ron_asset<A: Asset + FromDef>(&mut self) -> &mut Self;
-}
+mod app_ext {
+    use bevy_app::prelude::*;
 
-#[cfg(feature = "app")]
-impl AppExt for App {
-    /// Registers the asset type `A` and a [`RonAssetLoader<A>`]
-    /// This is equivalent to calling
-    /// ```ignore
-    /// # use bevy_app::prelude::*;
-    /// # use bevy_asset::prelude::*;
-    /// # use bevy_reflect::TypePath;
-    /// # use bevy_elf::{RonAssetLoader, FromDef};
-    ///
-    /// App::new().init_asset::<A>()
-    ///    .init_asset_loader::<RonAssetLoader<A>>();
-    //et;
-    /// ```
-    /// Note that the asset type `A` has to implement [`Asset`] and [`FromDef`].
-    fn init_ron_asset<A: Asset + FromDef>(&mut self) -> &mut Self {
-        self.init_asset::<A>()
-            .init_asset_loader::<RonAssetLoader<A>>();
+    use bevy_asset::prelude::*;
+    use bevy_elf_core::{FromDef, RonAssetLoader};
 
-        self
+    /// Extension trait for [`App`] to register a ron asset with a [`FromDef`] implementation
+    /// and a corresponding [`RonAssetLoader`] by calling `app.init_ron_asset::<MyRonAsset>()`.
+    pub trait AppExt {
+        fn init_ron_asset<A: Asset + FromDef>(&mut self) -> &mut Self;
+    }
+
+    impl AppExt for App {
+        /// Registers the asset type `A` and a [`RonAssetLoader<A>`]
+        /// This is equivalent to calling
+        /// ```ignore
+        /// # use bevy_app::prelude::*;
+        /// # use bevy_asset::prelude::*;
+        /// # use bevy_reflect::TypePath;
+        /// # use bevy_elf::{RonAssetLoader, FromDef};
+        ///
+        /// App::new().init_asset::<A>()
+        ///    .init_asset_loader::<RonAssetLoader<A>>();
+        /// ```
+        /// Note that the asset type `A` has to implement [`Asset`] and [`FromDef`].
+        fn init_ron_asset<A: Asset + FromDef>(&mut self) -> &mut Self {
+            self.init_asset::<A>()
+                .init_asset_loader::<RonAssetLoader<A>>();
+
+            self
+        }
     }
 }

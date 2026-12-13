@@ -10,7 +10,7 @@ description = "Derive macros for bevy_elf"
 proc-macro = true
 
 [dependencies]
-bevy_elf_core = { path = "../bevy_elf_core", version = "=0.1.0" }
+bevy_elf_core = { path = "../bevy_elf_core", version = "=0.1.0", default-features = false }
 syn = { workspace = true, features = [ "full", "extra-traits" ] }
 quote = { workspace = true } 
 proc-macro2 = { workspace = true } 
